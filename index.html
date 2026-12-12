@@ -128,11 +128,31 @@
           { word: "aside", overtime: "词性", meaning: "在旁边" },
           { word: "strike", overtime: "词性", meaning: "打击" }
         ]
+      },
+      "11": {
+        title: "词测助手测试结果",
+        student: "a",
+        testedAt: "2026年12月12日 16:23",
+        course: "预备词汇2.1",
+        list: "list11",
+        wordCount: 20,
+        results: [
+          { label: "释义", score: 90, errors: ["beneath", "political"], skipped: [], overtime: [] },
+          { label: "拼写", score: 95, errors: ["curriculum"], skipped: [], overtime: [] },
+          { label: "词性", score: 90, errors: ["permit", "struggle"], skipped: [], overtime: [] }
+        ],
+        details: [
+          { word: "beneath", overtime: "", meaning: "在……下方" },
+          { word: "political", overtime: "", meaning: "政治的" },
+          { word: "curriculum", overtime: "拼写", meaning: "课程" },
+          { word: "permit", overtime: "词性", meaning: "允许" },
+          { word: "struggle", overtime: "词性", meaning: "挣扎" }
+        ]
       }
     };
     const listKey = new URLSearchParams(window.location.search).get("list") || "5";
     const REPORT_DATA = REPORTS[listKey] || REPORTS["5"];
-    const QR_FILES = { "5": "qr.png", "6": "qr-list6.png", "7": "qr-list7.png", "8": "qr-list8.png", "9": "qr-list9.png", "10": "qr-list10.png" };
+    const QR_FILES = { "5": "qr.png", "6": "qr-list6.png", "7": "qr-list7.png", "8": "qr-list8.png", "9": "qr-list9.png", "10": "qr-list10.png", "11": "qr-list11.png" };
   </script>
   <style>
     :root {
