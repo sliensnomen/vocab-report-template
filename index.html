@@ -1,340 +1,542 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>词测助手</title>
-  <script>
-    const REPORTS = {
-      "5": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年11月6日 20:45",
-        course: "预备词汇2.1",
-        list: "list5",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["faith", "column"], skipped: [], overtime: ["section", "aim", "critical"] },
-          { label: "拼写", score: 100, errors: [], skipped: [], overtime: [] },
-          { label: "词性", score: 100, errors: [], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "faith", overtime: "", meaning: "信念" },
-          { word: "column", overtime: "", meaning: "栏；列" },
-          { word: "section", overtime: "释义", meaning: "部分" },
-          { word: "aim", overtime: "释义", meaning: "目标" },
-          { word: "critical", overtime: "释义", meaning: "关键的" }
-        ]
-      },
-      "6": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年11月7日 15:20",
-        course: "预备词汇2.1",
-        list: "list6",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["decision", "shape"], skipped: [], overtime: ["variety", "purpose"] },
-          { label: "拼写", score: 100, errors: [], skipped: [], overtime: [] },
-          { label: "词性", score: 100, errors: [], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "decision", overtime: "", meaning: "决定" },
-          { word: "shape", overtime: "", meaning: "形状" },
-          { word: "variety", overtime: "释义", meaning: "多样性" },
-          { word: "purpose", overtime: "释义", meaning: "目的" }
-        ]
-      },
-      "7": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年11月13日 22:38",
-        course: "预备词汇2.1",
-        list: "list7",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["detail", "exchange"], skipped: [], overtime: ["private", "supply"] },
-          { label: "拼写", score: 95, errors: ["achieve"], skipped: [], overtime: [] },
-          { label: "词性", score: 95, errors: ["supply"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "detail", overtime: "", meaning: "细节" },
-          { word: "exchange", overtime: "", meaning: "交换" },
-          { word: "private", overtime: "释义", meaning: "私人的" },
-          { word: "supply", overtime: "释义", meaning: "提供" },
-          { word: "achieve", overtime: "拼写", meaning: "达到" },
-          { word: "supply", overtime: "词性", meaning: "提供" }
-        ]
-      },
-      "8": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年11月14日 10:54",
-        course: "预备词汇2.1",
-        list: "list8",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["serious", "offer"], skipped: [], overtime: ["method"] },
-          { label: "拼写", score: 95, errors: ["receive"], skipped: [], overtime: [] },
-          { label: "词性", score: 95, errors: ["local"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "serious", overtime: "", meaning: "严重的" },
-          { word: "offer", overtime: "", meaning: "提供" },
-          { word: "method", overtime: "释义", meaning: "方法" },
-          { word: "receive", overtime: "拼写", meaning: "收到" },
-          { word: "local", overtime: "词性", meaning: "当地的" }
-        ]
-      },
-      "9": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年12月5日 16:21",
-        course: "预备词汇2.1",
-        list: "list9",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["remain", "accept"], skipped: [], overtime: ["notice"] },
-          { label: "拼写", score: 95, errors: ["necessary"], skipped: [], overtime: [] },
-          { label: "词性", score: 95, errors: ["record"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "remain", overtime: "", meaning: "保持" },
-          { word: "accept", overtime: "", meaning: "接受" },
-          { word: "notice", overtime: "释义", meaning: "注意到" },
-          { word: "necessary", overtime: "拼写", meaning: "必要的" },
-          { word: "record", overtime: "词性", meaning: "记录" }
-        ]
-      },
-      "10": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年12月5日 16:38",
-        course: "预备词汇2.1",
-        list: "list10",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["emerge", "gender"], skipped: [], overtime: ["happy", "water", "friend"] },
-          { label: "拼写", score: 95, errors: ["prison"], skipped: [], overtime: [] },
-          { label: "词性", score: 90, errors: ["aside", "strike"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "emerge", overtime: "", meaning: "出现" },
-          { word: "gender", overtime: "", meaning: "性别" },
-          { word: "happy", overtime: "释义", meaning: "快乐的" },
-          { word: "water", overtime: "释义", meaning: "水" },
-          { word: "friend", overtime: "释义", meaning: "朋友" },
-          { word: "prison", overtime: "拼写", meaning: "监狱" },
-          { word: "aside", overtime: "词性", meaning: "在旁边" },
-          { word: "strike", overtime: "词性", meaning: "打击" }
-        ]
-      },
-      "11": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年12月12日 16:30",
-        course: "预备词汇2.1",
-        list: "list11",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["beneath", "political"], skipped: [], overtime: ["apple", "music", "window"] },
-          { label: "拼写", score: 95, errors: ["curriculum"], skipped: [], overtime: [] },
-          { label: "词性", score: 90, errors: ["permit", "struggle"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "beneath", overtime: "", meaning: "在……下方" },
-          { word: "political", overtime: "", meaning: "政治的" },
-          { word: "apple", overtime: "释义", meaning: "苹果" },
-          { word: "music", overtime: "释义", meaning: "音乐" },
-          { word: "window", overtime: "释义", meaning: "窗户" },
-          { word: "curriculum", overtime: "拼写", meaning: "课程" },
-          { word: "permit", overtime: "词性", meaning: "允许" },
-          { word: "struggle", overtime: "词性", meaning: "挣扎" }
-        ]
-      },
-      "12": {
-        title: "词测助手测试结果",
-        student: "a",
-        testedAt: "2026年12月12日 16:40",
-        course: "预备词汇2.1",
-        list: "list12",
-        wordCount: 20,
-        results: [
-          { label: "释义", score: 90, errors: ["native", "slightly"], skipped: [], overtime: [] },
-          { label: "拼写", score: 95, errors: ["particularly"], skipped: [], overtime: [] },
-          { label: "词性", score: 95, errors: ["trend"], skipped: [], overtime: [] }
-        ],
-        details: [
-          { word: "native", overtime: "", meaning: "本土的" },
-          { word: "slightly", overtime: "", meaning: "稍微" },
-          { word: "particularly", overtime: "拼写", meaning: "尤其" },
-          { word: "trend", overtime: "词性", meaning: "趋势" }
-        ]
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f6fa" />
+    <meta name="application-name" content="词测助手" />
+    <meta name="apple-mobile-web-app-title" content="词测助手" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3E%E8%AF%8D%3C/text%3E%3C/svg%3E" />
+    <title>词测助手 · Vocab Helper</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --blue: #2563eb;
+        --blue-dark: #1d4ed8;
+        --blue-soft: #eff6ff;
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --ink: #111827;
+        --ink-2: #334155;
+        --muted: #64748b;
+        --faint: #94a3b8;
+        --line: #e2e8f0;
+        --line-2: #edf0f4;
+        --green: #16a34a;
+        --green-soft: #ecfdf3;
+        --amber: #d97706;
+        --amber-soft: #fff7e6;
+        --red: #dc2626;
+        --red-soft: #fef2f2;
+        --purple: #7c3aed;
+        --radius: 14px;
+        --shadow: 0 6px 24px #1528490a, 0 1px 3px #15284908;
       }
-    };
-    const listKey = new URLSearchParams(window.location.search).get("list") || "5";
-    const REPORT_DATA = REPORTS[listKey] || REPORTS["5"];
-    const QR_FILES = { "5": "qr.png", "6": "qr-list6.png", "7": "qr-list7.png", "8": "qr-list8.png", "9": "qr-list9.png", "10": "qr-list10.png", "11": "qr-list11.png", "12": "qr-list12.png" };
-  </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-      background: #111215;
-      color: #f3f3f3;
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 56px 16px 64px; }
-    main { width: min(100%, 640px); margin: 0 auto; }
-
-    .report-card {
-      padding: 22px 18px 20px;
-      border-radius: 18px;
-      background: #fffaf0;
-      color: #2e2d29;
-      box-shadow: 0 12px 36px #0004;
-    }
-
-    h1 { margin: 0 0 14px; color: #96503f; font-size: 25px; line-height: 1.25; }
-    .meta { margin: 0; color: #44423b; font-size: 16px; line-height: 1.65; }
-    .result { padding: 20px 0 18px; border-top: 1px solid #dedbd3; }
-    .result:first-of-type { margin-top: 24px; }
-    .result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-    .result-heading h2 { margin: 0; font-size: 19px; }
-    .score { font-size: 27px; font-weight: 700; }
-    .good { color: #187550; }
-    .bad { color: #b63830; }
-
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-    .stat-label { margin-bottom: 8px; font-size: 14px; font-weight: 700; }
-    .errors .stat-label { color: #a0443c; }
-    .skipped .stat-label { color: #867633; }
-    .overtime .stat-label { color: #867633; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; min-height: 25px; }
-    .tag { padding: 3px 8px; border-radius: 12px; font-size: 14px; line-height: 1.25; }
-    .errors .tag { background: #f4e3df; color: #77615c; }
-    .skipped .tag, .overtime .tag { background: #fff0bd; color: #806f35; }
-    .empty { color: #77736b; font-size: 15px; }
-
-    .qr-panel { margin-top: 10px; padding: 14px 12px 16px; border: 1px solid #e0e0dc; border-radius: 14px; background: #fff; text-align: center; }
-    .qr-panel img { display: block; width: 144px; height: 144px; margin: 0 auto; object-fit: contain; }
-    .qr-panel p { margin: 10px 0 0; color: #777; font-size: 16px; font-weight: 700; }
-
-    .details { margin-top: 40px; }
-    .details h2 { margin: 0 0 14px; font-size: 29px; }
-    .explanation { margin: 0 0 20px; color: #eeeeee; font-size: 16px; line-height: 1.75; }
-    .table-wrap { overflow-x: auto; border: 1px solid #303137; border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 11px 10px; border-right: 1px solid #303137; border-bottom: 1px solid #303137; text-align: left; white-space: nowrap; }
-    th:last-child, td:last-child { border-right: 0; }
-    tr:last-child td { border-bottom: 0; }
-    th { background: #202126; color: #c4c4c7; font-weight: 500; }
-    td { color: #b9b9bd; }
-    td:last-child { color: #e4e4e6; }
-
-    @media (max-width: 420px) {
-      body { padding: 32px 16px 48px; }
-      .report-card { padding: 20px 16px 18px; }
-      h1 { font-size: 23px; }
-      .stats { gap: 8px; }
-      .tag { padding-inline: 7px; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <article class="report-card" aria-labelledby="report-title">
-      <h1 id="report-title"></h1>
-      <p class="meta" id="report-meta"></p>
-      <div id="results"></div>
-      <section class="qr-panel" aria-label="报告二维码">
-        <img src="qr.png" alt="扫描查看完整报告的二维码">
-        <p>扫码查看完整报告</p>
-      </section>
-    </article>
-
-    <section class="details" aria-labelledby="details-title">
-      <h2 id="details-title">详情</h2>
-      <p class="explanation">学生答案框：绿色表示正确；红色表示错误；黄色表示跳过。用时栏：绿色表示不超过 15 秒；红色表示超过 15 秒。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>英文单词</th><th>超时项目</th><th>标准释义(中文)</th></tr></thead>
-          <tbody id="detail-rows"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    function makeTags(target, values) {
-      if (!values.length) {
-        const empty = document.createElement("span");
-        empty.className = "empty";
-        empty.textContent = "无";
-        target.append(empty);
-        return;
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.55 -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif;
       }
-      for (const value of values) {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = value;
-        target.append(tag);
+      p { margin: 0; }
+      h1, h2, h3 { margin: 0; line-height: 1.3; }
+      h1 { font-size: 24px; font-weight: 650; }
+      h2 { font-size: 18px; font-weight: 650; }
+      button {
+        font: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border: 1px solid var(--blue);
+        border-radius: 8px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
       }
-    }
+      button:hover:not(:disabled) { background: var(--blue-dark); border-color: var(--blue-dark); text-decoration: none; }
+      button:disabled { opacity: .55; cursor: not-allowed; }
+      button.secondary { background: var(--surface); color: var(--ink-2); border-color: #d7dde6; }
+      button.secondary:hover:not(:disabled) { background: #f8fafc; color: var(--ink); border-color: #c5cdd8; }
+      button.link { background: none; border: 0; padding: 4px 0; min-height: 0; color: var(--blue); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+      button.link:hover:not(:disabled) { background: none; text-decoration: underline; }
 
-    function renderReport(data) {
-      document.getElementById("report-title").textContent = data.title;
-      document.getElementById("report-meta").textContent = [
-        data.student, data.testedAt, data.course, data.list, `测试词数 ${data.wordCount}`
-      ].join(" · ");
+      .page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 96px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+      .card + .card, .card + section, section + .card { margin-top: 16px; }
+      .back { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--muted); padding: 4px 0; min-height: 0; font-weight: 500; margin-bottom: 12px; }
+      .back:hover:not(:disabled) { background: none; color: var(--ink); text-decoration: none; }
 
-      const results = document.getElementById("results");
-      for (const result of data.results) {
-        const section = document.createElement("section");
-        section.className = "result";
-        const heading = document.createElement("div");
-        heading.className = "result-heading";
-        const title = document.createElement("h2");
-        title.textContent = result.label;
-        const score = document.createElement("span");
-        score.className = `score ${result.score >= 80 ? "good" : "bad"}`;
-        score.textContent = `${result.score}%`;
-        heading.append(title, score);
+      .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .icon.correct { color: var(--green); }
+      .icon.wrong { color: var(--red); }
+      .icon.skip { color: var(--faint); }
+      .icon.warning { color: var(--amber); }
+      .icon.arrow { color: var(--faint); width: 14px; height: 14px; }
 
-        const stats = document.createElement("div");
-        stats.className = "stats";
-        const groups = [["错误", "errors", result.errors], ["跳过", "skipped", result.skipped], ["超时", "overtime", result.overtime]];
-        for (const [label, className, values] of groups) {
-          const stat = document.createElement("div");
-          stat.className = className;
-          const statLabel = document.createElement("div");
-          statLabel.className = "stat-label";
-          statLabel.textContent = label;
-          const tags = document.createElement("div");
-          tags.className = "tags";
-          makeTags(tags, values);
-          stat.append(statLabel, tags);
-          stats.append(stat);
+      .callout { display: flex; gap: 8px; align-items: flex-start; background: var(--bg); color: var(--muted); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+      .callout .icon { margin-top: 1px; }
+
+      .report-header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+      .identity { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; flex-wrap: wrap; }
+      .identity .name { font-weight: 650; font-size: 16px; }
+      .identity time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+      .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .meta-chips span { background: var(--bg); border-radius: 99px; padding: 2px 10px; font-size: 13px; color: var(--ink-2); }
+      .meta-chips span.good-text { color: var(--green); background: var(--green-soft); }
+      .meta-chips span.bad-text { color: var(--red); background: var(--red-soft); }
+      .qr-button { flex-direction: column; gap: 2px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); padding: 6px; font-size: 11px; font-weight: 500; min-height: 0; }
+      .qr-button:hover:not(:disabled) { background: #f8fafc; color: var(--ink); border-color: #b8c2d0; }
+      .qr-button img { width: 76px; height: 76px; }
+
+      .scores { display: grid; gap: 12px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+      .scores.n1 { --cols: 1; }
+      .scores.n2 { --cols: 2; }
+      .score-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; --tone: var(--blue); }
+      .score-card.good { --tone: var(--green); }
+      .score-card.ok { --tone: var(--amber); }
+      .score-card.low { --tone: var(--red); }
+      .score-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+      .score-value { font-size: 30px; font-weight: 750; color: var(--tone); line-height: 1.2; }
+      .score-count { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+      .progress { height: 8px; background: #e8edf4; border-radius: 99px; overflow: hidden; }
+      .progress > span { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width .2s; }
+      .score-card .progress > span { background: var(--tone); }
+      .anomalies { margin-top: 12px; display: grid; grid-template-columns: minmax(80px, max-content) 1fr; gap: 8px 10px; align-items: start; font-size: 13px; line-height: 22px; }
+      .anomaly-row { display: contents; }
+      .anomalies .perfect { grid-column: 1 / -1; }
+      .anomaly-title { display: flex; align-items: center; gap: 4px; height: 22px; font-weight: 600; white-space: nowrap; }
+      .anomaly-title .icon { width: 14px; height: 14px; }
+      .anomaly-title.wrong { color: var(--red); }
+      .anomaly-title.skip { color: var(--muted); }
+      .anomaly-title.warning { color: var(--amber); }
+      .anomaly-row .words { display: flex; flex-wrap: wrap; gap: 2px 8px; text-align: left; margin-top: 0; justify-content: flex-start; align-items: flex-start; }
+      .word-link { background: none; border: 0; padding: 0; min-height: 0; color: var(--ink-2); font-weight: 500; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; line-height: 22px; }
+      .word-link:hover:not(:disabled) { background: none; color: var(--blue); text-decoration-color: var(--blue); }
+      .perfect { display: inline-flex; gap: 6px; align-items: center; color: var(--green); font-size: 13px; font-weight: 600; }
+
+      .details-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .segments { display: inline-flex; background: var(--bg); border-radius: 9px; padding: 3px; gap: 2px; }
+      .segment { background: transparent; color: var(--muted); border: 0; min-height: 32px; padding: 4px 12px; font-weight: 500; border-radius: 7px; }
+      .segment:hover:not(:disabled) { background: #e9edf3; color: var(--ink); }
+      .segment[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0f172a14; }
+      .segment .count { color: var(--faint); font-size: 12px; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+      .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+      .legend-item .icon { width: 14px; height: 14px; }
+      .empty-line { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 20px; color: var(--green); }
+      .table-wrap { overflow-x: auto; }
+
+      .detail { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .detail th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+      .detail td { padding: 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+      .detail .index { color: var(--faint); width: 40px; font-variant-numeric: tabular-nums; }
+      .detail-word { font-weight: 650; }
+      .detail tr.focus-row td { background: #fff7d6; transition: background .3s; }
+      .answer { display: flex; flex-direction: column; gap: 3px; }
+      .answer-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+      .answer-piece, .correction { display: inline-flex; align-items: center; gap: 4px; }
+      .answer-piece .icon, .correction .icon { width: 14px; height: 14px; }
+      .answer-text.wrong { color: var(--red); text-decoration: line-through; text-decoration-color: #fca5a5; }
+      .answer-text.skip, .answer-text.pending { color: var(--faint); }
+      .elapsed { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+      .elapsed.late { color: var(--amber); font-weight: 600; }
+
+      .modal-backdrop { position: fixed; inset: 0; background: #0f172a66; display: grid; place-items: center; padding: 16px; z-index: 20; }
+      .dialog { width: min(100%, 460px); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--surface); border-radius: 16px; box-shadow: 0 20px 60px #0f172a30; padding: 22px; outline: none; }
+      .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .dialog-head h2 { font-size: 19px; }
+      .dialog-body p { color: #475569; font-size: 13px; }
+      .qr-large { display: block; width: 220px; height: 220px; margin: 0 auto 10px; }
+      .link-box { display: flex; gap: 8px; margin-top: 12px; }
+      .link-box input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-2); background: var(--bg); }
+      .dialog-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+      @media (max-width: 760px) {
+        .scores { gap: 6px; }
+        .score-card { padding: 10px 8px; min-width: 0; }
+        .score-label, .score-count { font-size: 12px; }
+        .score-count { white-space: nowrap; letter-spacing: -.02em; }
+        .score-value { font-size: 22px; }
+        .anomalies { grid-template-columns: 1fr; gap: 2px; margin-top: 8px; font-size: 12px; }
+        .anomaly-row .words { margin-bottom: 4px; }
+      }
+      @media (max-width: 719px) {
+        .detail thead { display: none; }
+        .detail, .detail tbody, .detail tr, .detail td { display: block; width: 100%; }
+        .detail tr { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 32px 1fr; }
+        .detail td { border: 0; padding: 3px 0; }
+        .detail td[data-label] { grid-column: 2; }
+        .detail td[data-label]:before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; }
+        .final-mark { align-items: flex-start; }
+        .report-header { gap: 10px; margin-bottom: 14px; }
+        .qr-button img { width: 56px; height: 56px; }
+      }
+    </style>
+    <script>
+      const REPORTS = {
+        "5": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年11月6日 20:45",
+          course: "预备词汇2.1",
+          list: "list5",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["faith", "column"], skipped: [], overtime: ["section", "aim", "critical"] },
+            { label: "拼写", score: 100, errors: [], skipped: [], overtime: [] },
+            { label: "词性", score: 100, errors: [], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "faith", overtime: "", meaning: "信念" },
+            { word: "column", overtime: "", meaning: "栏；列" },
+            { word: "section", overtime: "释义", meaning: "部分" },
+            { word: "aim", overtime: "释义", meaning: "目标" },
+            { word: "critical", overtime: "释义", meaning: "关键的" }
+          ]
+        },
+        "6": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年11月7日 15:20",
+          course: "预备词汇2.1",
+          list: "list6",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["decision", "shape"], skipped: [], overtime: ["variety", "purpose"] },
+            { label: "拼写", score: 100, errors: [], skipped: [], overtime: [] },
+            { label: "词性", score: 100, errors: [], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "decision", overtime: "", meaning: "决定" },
+            { word: "shape", overtime: "", meaning: "形状" },
+            { word: "variety", overtime: "释义", meaning: "多样性" },
+            { word: "purpose", overtime: "释义", meaning: "目的" }
+          ]
+        },
+        "7": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年11月13日 22:38",
+          course: "预备词汇2.1",
+          list: "list7",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["detail", "exchange"], skipped: [], overtime: ["private", "supply"] },
+            { label: "拼写", score: 95, errors: ["achieve"], skipped: [], overtime: [] },
+            { label: "词性", score: 95, errors: ["supply"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "detail", overtime: "", meaning: "细节" },
+            { word: "exchange", overtime: "", meaning: "交换" },
+            { word: "private", overtime: "释义", meaning: "私人的" },
+            { word: "supply", overtime: "释义", meaning: "提供" },
+            { word: "achieve", overtime: "拼写", meaning: "达到" },
+            { word: "supply", overtime: "词性", meaning: "提供" }
+          ]
+        },
+        "8": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年11月14日 10:54",
+          course: "预备词汇2.1",
+          list: "list8",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["serious", "offer"], skipped: [], overtime: ["method"] },
+            { label: "拼写", score: 95, errors: ["receive"], skipped: [], overtime: [] },
+            { label: "词性", score: 95, errors: ["local"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "serious", overtime: "", meaning: "严重的" },
+            { word: "offer", overtime: "", meaning: "提供" },
+            { word: "method", overtime: "释义", meaning: "方法" },
+            { word: "receive", overtime: "拼写", meaning: "收到" },
+            { word: "local", overtime: "词性", meaning: "当地的" }
+          ]
+        },
+        "9": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年12月5日 16:21",
+          course: "预备词汇2.1",
+          list: "list9",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["remain", "accept"], skipped: [], overtime: ["notice"] },
+            { label: "拼写", score: 95, errors: ["necessary"], skipped: [], overtime: [] },
+            { label: "词性", score: 95, errors: ["record"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "remain", overtime: "", meaning: "保持" },
+            { word: "accept", overtime: "", meaning: "接受" },
+            { word: "notice", overtime: "释义", meaning: "注意到" },
+            { word: "necessary", overtime: "拼写", meaning: "必要的" },
+            { word: "record", overtime: "词性", meaning: "记录" }
+          ]
+        },
+        "10": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年12月5日 16:38",
+          course: "预备词汇2.1",
+          list: "list10",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["emerge", "gender"], skipped: [], overtime: ["happy", "water", "friend"] },
+            { label: "拼写", score: 95, errors: ["prison"], skipped: [], overtime: [] },
+            { label: "词性", score: 90, errors: ["aside", "strike"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "emerge", overtime: "", meaning: "出现" },
+            { word: "gender", overtime: "", meaning: "性别" },
+            { word: "happy", overtime: "释义", meaning: "快乐的" },
+            { word: "water", overtime: "释义", meaning: "水" },
+            { word: "friend", overtime: "释义", meaning: "朋友" },
+            { word: "prison", overtime: "拼写", meaning: "监狱" },
+            { word: "aside", overtime: "词性", meaning: "在旁边" },
+            { word: "strike", overtime: "词性", meaning: "打击" }
+          ]
+        },
+        "11": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年12月12日 16:30",
+          course: "预备词汇2.1",
+          list: "list11",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["beneath", "political"], skipped: [], overtime: ["apple", "music", "window"] },
+            { label: "拼写", score: 95, errors: ["curriculum"], skipped: [], overtime: [] },
+            { label: "词性", score: 90, errors: ["permit", "struggle"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "beneath", overtime: "", meaning: "在……下方" },
+            { word: "political", overtime: "", meaning: "政治的" },
+            { word: "apple", overtime: "释义", meaning: "苹果" },
+            { word: "music", overtime: "释义", meaning: "音乐" },
+            { word: "window", overtime: "释义", meaning: "窗户" },
+            { word: "curriculum", overtime: "拼写", meaning: "课程" },
+            { word: "permit", overtime: "词性", meaning: "允许" },
+            { word: "struggle", overtime: "词性", meaning: "挣扎" }
+          ]
+        },
+        "12": {
+          title: "词测助手测试结果",
+          student: "a",
+          testedAt: "2026年12月12日 16:40",
+          course: "预备词汇2.1",
+          list: "list12",
+          wordCount: 20,
+          results: [
+            { label: "释义", score: 90, errors: ["native", "slightly"], skipped: [], overtime: [] },
+            { label: "拼写", score: 95, errors: ["particularly"], skipped: [], overtime: [] },
+            { label: "词性", score: 95, errors: ["trend"], skipped: [], overtime: [] }
+          ],
+          details: [
+            { word: "native", overtime: "", meaning: "本土的" },
+            { word: "slightly", overtime: "", meaning: "稍微" },
+            { word: "particularly", overtime: "拼写", meaning: "尤其" },
+            { word: "trend", overtime: "词性", meaning: "趋势" }
+          ]
         }
-        section.append(heading, stats);
-        results.append(section);
-      }
+      };
+      const QTYPE_KEYS = { "释义": "meaning", "拼写": "spell", "词性": "pos" };
+      const listKey = new URLSearchParams(window.location.search).get("list") || "5";
+      const REPORT_DATA = REPORTS[listKey] || REPORTS["5"];
+      const QR_FILES = { "5": "qr.png", "6": "qr-list6.png", "7": "qr-list7.png", "8": "qr-list8.png", "9": "qr-list9.png", "10": "qr-list10.png", "11": "qr-list11.png", "12": "qr-list12.png" };
+    </script>
+  </head>
+  <body>
+    <main class="page" id="app"></main>
+    <script>
+      const ICONS = {
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        x: '<path d="M18 6 6 18M6 6l12 12"/>',
+        skip: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+        checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+        back: '<path d="m15 18-6-6 6-6"/>'
+      };
+      const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const report = REPORT_DATA;
+      const qtypes = report.results.map((r) => r.label);
+      const tone = (score) => (score >= 90 ? "good" : score >= 80 ? "ok" : "low");
+      const hashStr = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+      const elapsedFor = (word, type, late) => {
+        if (late) return (16 + (hashStr(word + type) % 90) / 10).toFixed(1) + "s";
+        return (1 + (hashStr(word + type) % 40) / 10).toFixed(1) + "s";
+      };
+      const totalCorrect = report.results.reduce((sum, r) => sum + Math.round(r.score * report.wordCount / 100), 0);
+      const totalQuestions = report.results.length * report.wordCount;
+      const overallPct = Math.round(totalCorrect / totalQuestions * 100);
+      const passed = overallPct >= 60;
 
-      const rows = document.getElementById("detail-rows");
-      for (const detail of data.details) {
-        const row = document.createElement("tr");
-        for (const value of [detail.word, detail.overtime || "—", detail.meaning]) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          row.append(cell);
-        }
-        rows.append(row);
-      }
-    }
+      const sectionsHtml = report.results.map((r) => {
+        const anomalies = [
+          { kind: "wrong", words: r.errors },
+          { kind: "skip", words: r.skipped },
+          { kind: "late", words: r.overtime }
+        ].filter((a) => a.words && a.words.length);
+        const correct = Math.round(r.score * report.wordCount / 100);
+        return `
+          <article class="score-card ${tone(r.score)}" aria-label="${esc(r.label)}">
+            <div class="score-label">${esc(r.label)}</div>
+            <div class="score-value">${r.score}%</div>
+            <div class="score-count">${correct} / ${report.wordCount} 个正确</div>
+            <div class="progress" role="progressbar" aria-label="${esc(r.label)}正确率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.score}"><span style="width:${r.score}%"></span></div>
+            <div class="anomalies">
+              ${anomalies.length === 0 ? `<div class="perfect">${icon("checkCircle")} 全部正确</div>` : anomalies.map((a) => {
+                const cls = a.kind === "wrong" ? "wrong" : a.kind === "skip" ? "skip" : "warning";
+                const ic = a.kind === "wrong" ? "x" : a.kind === "skip" ? "skip" : "clock";
+                const label = a.kind === "wrong" ? "错误" : a.kind === "skip" ? "跳过" : "超时";
+                return `<div class="anomaly-row">
+                  <span class="anomaly-title ${cls}">${icon(ic)} ${label} · ${a.words.length}</span>
+                  <span class="words">${a.words.map((w) => `<button type="button" class="word-link" data-locate="${esc(w)}">${esc(w)}</button>`).join("")}</span>
+                </div>`;
+              }).join("")}
+            </div>
+          </article>`;
+      }).join("");
 
-    document.querySelector(".qr-panel img").src = QR_FILES[listKey] || QR_FILES["5"];
-    renderReport(REPORT_DATA);
-  </script>
-</body>
+      const rows = report.details.map((d, i) => {
+        const cells = report.results.map((r) => {
+          const isWrong = r.errors.includes(d.word);
+          const isSkip = r.skipped.includes(d.word);
+          const isLate = r.overtime.includes(d.word);
+          let inner;
+          if (isWrong) {
+            inner = `<div class="answer-flow">
+              <span class="answer-piece">${icon("x", "wrong")}<span class="answer-text wrong">—</span></span>
+              <span class="correction">${icon("arrow", "arrow")}${icon("check", "correct")}<span class="answer-text">${esc(d.meaning)}</span></span>
+            </div><span class="elapsed">${elapsedFor(d.word, r.label, false)}</span>`;
+          } else if (isSkip) {
+            inner = `<div class="answer-flow"><span class="answer-piece">${icon("skip", "skip")}<span class="answer-text skip">—</span></span></div><span class="elapsed">${elapsedFor(d.word, r.label, false)}</span>`;
+          } else if (isLate) {
+            inner = `<div class="answer-flow">
+              <span class="answer-piece">${icon("check", "correct")}<span class="answer-text">${esc(d.meaning)}</span></span>
+              ${icon("clock", "warning")}
+            </div><span class="elapsed late">${elapsedFor(d.word, r.label, true)}</span>`;
+          } else {
+            inner = `<div class="answer-flow"><span class="answer-piece">${icon("check", "correct")}<span class="answer-text">${esc(d.meaning)}</span></span></div><span class="elapsed">${elapsedFor(d.word, r.label, false)}</span>`;
+          }
+          return `<td data-label="${esc(r.label)}">${inner}</td>`;
+        }).join("");
+        return `<tr data-row="${i}"><td class="index">${i + 1}</td><td class="detail-word">${esc(d.word)}</td>${cells}</tr>`;
+      }).join("");
+
+      const qrFile = QR_FILES[listKey] || QR_FILES["5"];
+      const reportUrl = location.origin + location.pathname + "?list=" + encodeURIComponent(listKey);
+      const listDisplay = String(report.list || "").replace(/^list/i, "List");
+
+      document.getElementById("app").innerHTML = `
+        <section class="card report-card" aria-labelledby="report-title">
+          <div class="report-header">
+            <div>
+              <h1 id="report-title">词测报告</h1>
+              <div class="identity">
+                <span class="name">${esc(report.student)}</span>
+                <time>${esc(report.testedAt)}</time>
+              </div>
+              <div class="meta-chips">
+                <span>${esc(report.course)}</span>
+                <span>${esc(listDisplay)}</span>
+                <span>${report.wordCount} 个单词</span>
+                <span class="${passed ? "good-text" : "bad-text"}">总正确率 ${overallPct}% · ${passed ? "已通过" : "未通过"}</span>
+              </div>
+            </div>
+            <button type="button" class="qr-button" id="qr-open" aria-label="放大报告二维码">
+              <img src="${qrFile}" alt="" />
+              <span>扫码查看报告</span>
+            </button>
+          </div>
+          <div class="scores n${qtypes.length}">${sectionsHtml}</div>
+        </section>
+        <section class="card details" aria-labelledby="details-title">
+          <div class="details-header">
+            <h2 id="details-title">答题详情</h2>
+            <div class="segments" role="group" aria-label="筛选答题记录">
+              <button type="button" class="segment" aria-pressed="true" data-filter="all">全部 <span class="count">${report.details.length}</span></button>
+              <button type="button" class="segment" aria-pressed="false" data-filter="problems">异常 <span class="count">${report.details.length}</span></button>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-item">${icon("check", "correct")}正确</span>
+            <span class="legend-item">${icon("x", "wrong")}错误</span>
+            <span class="legend-item">${icon("skip", "skip")}跳过</span>
+            <span class="legend-item">${icon("clock", "warning")}超时</span>
+          </div>
+          ${report.details.length === 0 ? `<p class="empty-line">${icon("checkCircle", "correct")} 本次测试没有异常记录</p>` : `
+          <div class="table-wrap">
+            <table class="detail">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">单词</th>
+                  ${qtypes.map((q) => `<th scope="col">${esc(q)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`}
+        </section>
+        <div id="qr-modal"></div>
+      `;
+
+      document.querySelectorAll(".word-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const word = btn.dataset.locate;
+          document.querySelectorAll(".detail tbody tr").forEach((tr) => {
+            tr.classList.toggle("focus-row", tr.querySelector(".detail-word")?.textContent === word);
+          });
+          document.querySelector(".detail tbody tr.focus-row")?.scrollIntoView({ block: "center", behavior: "smooth" });
+          setTimeout(() => document.querySelectorAll(".detail tr.focus-row").forEach((tr) => tr.classList.remove("focus-row")), 2000);
+        });
+      });
+
+      document.querySelectorAll(".segment").forEach((seg) => {
+        seg.addEventListener("click", () => {
+          document.querySelectorAll(".segment").forEach((s) => s.setAttribute("aria-pressed", "false"));
+          seg.setAttribute("aria-pressed", "true");
+        });
+      });
+
+      document.getElementById("qr-open").addEventListener("click", () => {
+        document.getElementById("qr-modal").innerHTML = `
+          <div class="modal-backdrop" id="qr-backdrop">
+            <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+              <div class="dialog-head">
+                <h2 id="qr-title">分享报告</h2>
+                <button type="button" class="link" id="qr-close" aria-label="关闭">${icon("x")}</button>
+              </div>
+              <div class="dialog-body">
+                <img class="qr-large" src="${qrFile}" alt="报告二维码" />
+                <p>扫码或复制链接即可查看报告；未登录时隐藏学生姓名。</p>
+                <div class="link-box">
+                  <input id="report-link" readonly value="${esc(reportUrl)}" aria-label="报告链接" />
+                  <button type="button" class="secondary" id="copy-link">复制报告链接</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        const close = () => { document.getElementById("qr-modal").innerHTML = ""; };
+        document.getElementById("qr-close").addEventListener("click", close);
+        document.getElementById("qr-backdrop").addEventListener("click", (e) => { if (e.target.id === "qr-backdrop") close(); });
+        document.getElementById("copy-link").addEventListener("click", async () => {
+          const input = document.getElementById("report-link");
+          try { await navigator.clipboard.writeText(input.value); document.getElementById("copy-link").textContent = "已复制"; }
+          catch { input.select(); }
+        });
+      });
+    </script>
+  </body>
 </html>
