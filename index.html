@@ -67,6 +67,28 @@
       button.link { background: none; border: 0; padding: 4px 0; min-height: 0; color: var(--blue); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
       button.link:hover:not(:disabled) { background: none; text-decoration: underline; }
 
+      .topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+      .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 0 16px; min-height: 60px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+      .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 650; font-size: 19px; flex: none; }
+      .brand-names { display: flex; flex-direction: column; line-height: 1.15; }
+      .brand-names strong { font-size: 16px; }
+      .brand-names small { font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+      .nav { display: flex; gap: 22px; align-self: stretch; }
+      .nav a { color: var(--muted); font-weight: 500; display: flex; align-items: center; border-bottom: 2px solid transparent; padding: 0 2px; white-space: nowrap; text-decoration: none; }
+      .nav a:hover { color: var(--ink); }
+      .nav a[aria-current="page"] { color: var(--blue); border-bottom-color: var(--blue); }
+      .nav-tag { margin-left: 5px; padding: 1px 6px; border-radius: 99px; font-size: 11px; font-weight: 650; line-height: 1.45; color: #7a4a00; background: linear-gradient(180deg, #fbe7a6, #f3cf5f); box-shadow: inset 0 0 0 1px #e2b33a; letter-spacing: .04em; }
+      .header-tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+      .icon-button { width: 36px; height: 36px; min-height: 0; padding: 0; background: transparent; color: var(--muted); border: 0; border-radius: 8px; position: relative; }
+      .icon-button:hover:not(:disabled) { background: var(--bg); color: var(--ink); }
+      .notice-dot { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); border: 2px solid var(--surface); }
+      .account-button { background: transparent; color: var(--ink); border: 0; padding: 4px 8px; min-height: 40px; font-weight: 500; }
+      .account-button:hover:not(:disabled) { background: var(--bg); }
+      .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: inline-grid; place-items: center; font-weight: 650; font-size: 13px; flex: none; }
+      .muted { color: var(--muted); }
+      .small { font-size: 13px; }
+
       .page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 96px; }
       .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
       .card + .card, .card + section, section + .card { margin-top: 16px; }
@@ -148,7 +170,7 @@
       .elapsed { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
       .elapsed.late { color: var(--amber); font-weight: 600; }
 
-      .modal-backdrop { position: fixed; inset: 0; background: #0f172a66; display: grid; place-items: center; padding: 16px; z-index: 20; }
+      .modal-backdrop { position: fixed; inset: 0; background: #0f172a66; display: grid; place-items: center; padding: 16px; z-index: 30; }
       .dialog { width: min(100%, 460px); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--surface); border-radius: 16px; box-shadow: 0 20px 60px #0f172a30; padding: 22px; outline: none; }
       .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
       .dialog-head h2 { font-size: 19px; }
@@ -168,6 +190,13 @@
         .anomaly-row .words { margin-bottom: 4px; }
       }
       @media (max-width: 719px) {
+        .topbar.with-nav .topbar-inner { flex-wrap: nowrap; gap: 12px; padding: 0 12px; min-height: 56px; }
+        .topbar.with-nav .brand-names, .topbar.with-nav .account-name { display: none; }
+        .topbar.with-nav .nav { flex: 1; min-width: 0; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+        .topbar.with-nav .nav::-webkit-scrollbar { display: none; }
+        .topbar.with-nav .header-tools { flex: none; gap: 0; }
+        .topbar.with-nav .account-button { padding: 4px; }
+        .page { padding-top: 16px; }
         .detail thead { display: none; }
         .detail, .detail tbody, .detail tr, .detail td { display: block; width: 100%; }
         .detail tr { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 32px 1fr; }
@@ -354,6 +383,35 @@
     </script>
   </head>
   <body>
+    <header class="topbar with-nav">
+      <div class="topbar-inner">
+        <a class="brand" href="#" aria-label="词测助手">
+          <span class="logo" aria-hidden="true">词</span>
+          <span class="brand-names">
+            <strong>词测助手</strong>
+            <small lang="en">Vocab Helper</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a href="#">首页</a>
+          <a href="#">单元选择</a>
+          <a href="#" aria-current="page">学习记录</a>
+          <a href="#">下笔如有神<span class="nav-tag" aria-hidden="true">挑战</span></a>
+        </nav>
+        <div class="header-tools">
+          <button type="button" class="icon-button" aria-label="更新通知">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <i class="notice-dot" aria-label="有新通知"></i>
+          </button>
+          <button type="button" class="account-button" aria-haspopup="menu">
+            <span class="avatar">陈</span>
+            <span class="account-name">陈瑞翔</span>
+            <span class="muted small account-role">学生</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
     <main class="page" id="app"></main>
     <script>
       const ICONS = {
