@@ -535,9 +535,10 @@
             inner = `<div class="answer-flow">
               <span class="answer-piece">${icon("x", "wrong")}<span class="answer-text wrong">—</span></span>
               <span class="correction">${icon("arrow", "arrow")}${icon("check", "correct")}<span class="answer-text">${esc(d.meaning)}</span></span>
-            </div><span class="elapsed">${elapsedFor(d.word, r.label, false)}</span>`;
+              ${isLate ? icon("clock", "warning") : ""}
+            </div><span class="${isLate ? "elapsed late" : "elapsed"}">${elapsedFor(d.word, r.label, isLate)}</span>`;
           } else if (isSkip) {
-            inner = `<div class="answer-flow"><span class="answer-piece">${icon("skip", "skip")}<span class="answer-text skip">—</span></span></div><span class="elapsed">${elapsedFor(d.word, r.label, false)}</span>`;
+            inner = `<div class="answer-flow"><span class="answer-piece">${icon("skip", "skip")}<span class="answer-text skip">—</span></span>${isLate ? icon("clock", "warning") : ""}</div><span class="${isLate ? "elapsed late" : "elapsed"}">${elapsedFor(d.word, r.label, isLate)}</span>`;
           } else if (isLate) {
             inner = `<div class="answer-flow">
               <span class="answer-piece">${icon("check", "correct")}<span class="answer-text">${esc(d.meaning)}</span></span>
